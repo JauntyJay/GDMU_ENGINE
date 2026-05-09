@@ -1,0 +1,2946 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GDMU Campaign Vault",
+    "version": "3.1.10.16",
+    "description": "Private GDMU Campaign Vault Action. v3.1.10.16 adds Session Zero phase-gated setup draft support, pre-commit readback semantics, optional pre-commit campaign_id for setup routes, and commit fanout fields while preserving v3.1.10.13 roll/dice integrity."
+  },
+  "servers": [
+    {
+      "url": "https://script.google.com"
+    }
+  ],
+  "paths": {
+    "/macros/s/AKfycbyU7-NiNCkey_E1Ufewf8tgftrACFWpCke0tjp59CK2uCSul_POuJMP_oHRHM7nFaRu/exec": {
+      "get": {
+        "operationId": "readCampaignVault",
+        "summary": "Read Campaign Vault",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "57792d1d-39aa-4203-b6f4-debe25b54594-f6ba57fa-15f3-4708-b727-ccc528ec231d"
+              ],
+              "default": "57792d1d-39aa-4203-b6f4-debe25b54594-f6ba57fa-15f3-4708-b727-ccc528ec231d"
+            },
+            "description": "Private Vault action token."
+          },
+          {
+            "name": "route",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ping",
+                "state",
+                "deltas",
+                "rolls",
+                "xp",
+                "xp_events",
+                "xp_ledger",
+                "entities",
+                "quests",
+                "clocks",
+                "locations",
+                "inventory",
+                "party_pouch",
+                "party_ledger",
+                "relationships",
+                "rulings",
+                "secrets",
+                "errors",
+                "campaigns",
+                "setup_drafts",
+                "chat_bindings",
+                "source_documents",
+                "characters",
+                "safety_tone",
+                "table",
+                "play_context",
+                "character_sheet_view",
+                "scene_context",
+                "combat_context",
+                "rest_context",
+                "character_state",
+                "character_resources",
+                "character_conditions",
+                "character_spellcasting",
+                "active_effects",
+                "companion_state",
+                "party_status",
+                "sheet_sync_issues",
+                "standing_orders",
+                "rest_events",
+                "scene_state",
+                "known_map",
+                "inventory_items",
+                "currency_ledger",
+                "attunement_ledger",
+                "roleplay_context",
+                "npc_context",
+                "faction_context",
+                "relationship_context",
+                "living_world_context",
+                "npc_memory",
+                "relationship_beats",
+                "faction_agendas",
+                "faction_operations",
+                "rumor_reputation",
+                "promises_obligations",
+                "companion_arcs",
+                "location_memory",
+                "social_callbacks",
+                "living_world_ticks",
+                "settlement_board",
+                "settlement_boards",
+                "vault_integrity_check",
+                "integrity_check",
+                "legacy_exports",
+                "character_exports",
+                "party_exports",
+                "legacy_imports",
+                "character_imports",
+                "party_imports",
+                "worldline_state",
+                "worldlines",
+                "threat_agendas",
+                "threat_agenda",
+                "declined_hooks",
+                "declined_hook",
+                "ignored_hooks",
+                "offscreen_actor_turns",
+                "offscreen_turns",
+                "ordinary_life_state",
+                "ordinary_life",
+                "property_business",
+                "properties_businesses",
+                "civic_status",
+                "civic_life",
+                "witnessed_events",
+                "witness_events",
+                "thread_maturation",
+                "matured_threads",
+                "weather_environment",
+                "weather",
+                "environment_state",
+                "logistics_state",
+                "logistics",
+                "travel_segments",
+                "travel_segment",
+                "ambient_interactions",
+                "ambient_interaction",
+                "ambient_pulses",
+                "npc_availability",
+                "merchant_stock",
+                "shop_services"
+              ]
+            },
+            "description": "Vault route."
+          },
+          {
+            "name": "campaign_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Campaign ID."
+          },
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Session ID for filtering when supported."
+          },
+          {
+            "name": "scene_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Scene ID for filtering when supported."
+          },
+          {
+            "name": "entity_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional entity type filter."
+          },
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional explicit table route for generic table reads."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Maximum records to return."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional campaign status filter for registry reads."
+          },
+          {
+            "name": "draft_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional setup draft status filter."
+          },
+          {
+            "name": "binding_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional chat binding status filter."
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional text search over registry/setup metadata."
+          },
+          {
+            "name": "character_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Character ID filter."
+          },
+          {
+            "name": "target_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Target ID filter."
+          },
+          {
+            "name": "setup_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter setup draft readbacks by setup_id."
+          },
+          {
+            "name": "item_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter inventory item readbacks by item_id."
+          },
+          {
+            "name": "issue_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter sheet sync issue readbacks by issue_id."
+          },
+          {
+            "name": "status_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Compatibility alias for issue_id / attunement status IDs where supported."
+          },
+          {
+            "name": "secret_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter secret readbacks by secret_id."
+          },
+          {
+            "name": "transaction_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter ledger readbacks by transaction_id for currency/attunement/party-style ledger records."
+          },
+          {
+            "name": "attunement_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Compatibility alias for attunement ledger transaction_id."
+          },
+          {
+            "name": "subject_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Subject ID filter."
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Owner/custodian filter."
+          },
+          {
+            "name": "npc_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional NPC/entity ID for roleplay context reads."
+          },
+          {
+            "name": "faction_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional faction/entity ID for faction context reads."
+          },
+          {
+            "name": "source_entity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional source entity for relationship context reads."
+          },
+          {
+            "name": "target_entity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional target entity for relationship context reads."
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional location ID for location memory/context reads."
+          },
+          {
+            "name": "companion_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional companion ID for companion arc/context reads."
+          },
+          {
+            "name": "xp_event_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional XP ledger event filter."
+          },
+          {
+            "name": "export_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter Legacy_Exports by export_id."
+          },
+          {
+            "name": "import_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter Legacy_Imports by import_id."
+          },
+          {
+            "name": "export_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter legacy exports by legacy, character, or party."
+          },
+          {
+            "name": "import_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter legacy imports by legacy_import, character, or party."
+          },
+          {
+            "name": "source_campaign_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter legacy imports by source campaign ID."
+          },
+          {
+            "name": "target_campaign_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter legacy imports by target campaign ID."
+          },
+          {
+            "name": "approval_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter legacy imports by provisional, approved, rejected, or"
+          },
+          {
+            "name": "validation_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter legacy exports/imports by provisional, verified, need"
+          },
+          {
+            "name": "weather_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter weather/environment records by weather_id."
+          },
+          {
+            "name": "logistics_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter logistics state by logistics_id."
+          },
+          {
+            "name": "segment_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter travel segments by segment_id."
+          },
+          {
+            "name": "interaction_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter ambient interactions by interaction_id."
+          },
+          {
+            "name": "merchant_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter merchant stock/service records by merchant_id."
+          },
+          {
+            "name": "route_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter weather/travel/ambient records by route_id."
+          },
+          {
+            "name": "quest_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Quest ID filter."
+          },
+          {
+            "name": "clock_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Clock ID filter."
+          },
+          {
+            "name": "ruling_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Ruling ID filter."
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Ruling topic filter."
+          },
+          {
+            "name": "condition_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter character condition readbacks by stable condition_id."
+          },
+          {
+            "name": "effect_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter active effect readbacks by stable effect_id."
+          },
+          {
+            "name": "resource_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter character resource readbacks by stable resource_id."
+          },
+          {
+            "name": "error_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter sync/error readbacks by stable error_id."
+          },
+          {
+            "name": "active_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "When true, exclude inactive/ended lifecycle records where the table supports lifecycle status."
+          },
+          {
+            "name": "include_history",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "When true, include inactive/ended lifecycle history records."
+          },
+          {
+            "name": "compact",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "When true for route=state, return compact bounded state suitable for long campaigns."
+          },
+          {
+            "name": "compact_state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Compatibility alias for compact state reads."
+          },
+          {
+            "name": "state_limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Maximum per-section records returned by compact state reads."
+          },
+          {
+            "name": "relationship_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter relationship ledger records by stable relationship_id."
+          },
+          {
+            "name": "beat_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter relationship beat records or relationship-ledger beat aliases by stable beat_id."
+          },
+          {
+            "name": "request_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter Roll_Log or compatible records by idempotent request_id."
+          },
+          {
+            "name": "batch_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter Roll_Log by roll group batch_id."
+          },
+          {
+            "name": "roll_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter Roll_Log by per-batch roll_id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vault read response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "route": {
+                      "type": "string"
+                    },
+                    "campaign_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "description": "Read Vault records."
+      },
+      "post": {
+        "operationId": "writeCampaignVault",
+        "summary": "Write Campaign Vault",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "57792d1d-39aa-4203-b6f4-debe25b54594-f6ba57fa-15f3-4708-b727-ccc528ec231d"
+              ],
+              "default": "57792d1d-39aa-4203-b6f4-debe25b54594-f6ba57fa-15f3-4708-b727-ccc528ec231d"
+            },
+            "description": "Private Vault action token."
+          },
+          {
+            "name": "route",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "batch",
+                "state",
+                "session",
+                "roll",
+                "dice_roll",
+                "validate_payload",
+                "bulk_roll",
+                "roll_group",
+                "xp_event",
+                "xp_ledger",
+                "xp",
+                "entity",
+                "quest",
+                "clock",
+                "location",
+                "inventory",
+                "party_pouch",
+                "party_ledger",
+                "relationship",
+                "ruling",
+                "secret",
+                "campaign",
+                "setup_draft",
+                "commit_session_zero",
+                "chat_binding",
+                "source_document",
+                "character",
+                "safety_tone",
+                "campaign_archive",
+                "campaign_restore",
+                "campaign_rename",
+                "error",
+                "delete_campaign",
+                "character_state",
+                "character_resource",
+                "character_condition",
+                "character_spellcasting",
+                "active_effect",
+                "companion_state",
+                "party_status",
+                "sheet_sync_issue",
+                "standing_order",
+                "rest_event",
+                "scene_state",
+                "known_map",
+                "inventory_item",
+                "currency",
+                "attunement",
+                "npc_memory",
+                "relationship_beat",
+                "faction_agenda",
+                "faction_operation",
+                "rumor_reputation",
+                "promise_obligation",
+                "companion_arc",
+                "location_memory",
+                "social_callback",
+                "living_world_tick",
+                "settlement_board",
+                "legacy_export",
+                "character_export",
+                "party_export",
+                "legacy_import",
+                "character_import",
+                "party_import",
+                "worldline_state",
+                "worldline",
+                "threat_agenda",
+                "declined_hook",
+                "ignored_hook",
+                "offscreen_actor_turn",
+                "offscreen_turn",
+                "ordinary_life_state",
+                "ordinary_life",
+                "property_business",
+                "business",
+                "property",
+                "civic_status",
+                "civic_life",
+                "witnessed_event",
+                "witness_event",
+                "thread_maturation",
+                "weather_environment",
+                "weather",
+                "environment_state",
+                "logistics_state",
+                "logistics",
+                "travel_segment",
+                "travel_scene",
+                "road_life",
+                "ambient_interaction",
+                "ambient_pulse",
+                "public_space_pulse",
+                "tavern_pulse",
+                "market_pulse",
+                "npc_approach",
+                "camp_scene",
+                "npc_availability",
+                "merchant_stock",
+                "shop_service"
+              ]
+            },
+            "description": "Write route. Supplied only as query parameter to avoid duplicated OpenAPI parameter import."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "campaign_id": {
+                    "type": "string",
+                    "description": "Campaign ID. Required for ordinary campaign-owned writes, but intentionally optional for pre-commit setup_draft and validate_payload routes."
+                  },
+                  "session_id": {
+                    "type": "string"
+                  },
+                  "scene_id": {
+                    "type": "string"
+                  },
+                  "event_kind": {
+                    "type": "string"
+                  },
+                  "visibility": {
+                    "type": "string",
+                    "enum": [
+                      "player_safe",
+                      "dm_only",
+                      "mixed",
+                      "internal"
+                    ]
+                  },
+                  "event_type": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "state_patch": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "ledger_updates": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "state": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "roll": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "entity": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "quest": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "clock": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "location": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "inventory": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "relationship": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "ruling": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "secret": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "confirm_campaign_id": {
+                    "type": "string",
+                    "description": "Required for permanent delete_campaign calls. Must exactly match campaign_id unl"
+                  },
+                  "dry_run": {
+                    "type": "boolean"
+                  },
+                  "delete_mode": {
+                    "type": "string",
+                    "enum": [
+                      "hard_delete"
+                    ],
+                    "description": "Deletion mode. Only hard_delete is supported by the private Vault."
+                  },
+                  "include_sync_errors": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "setup_id": {
+                    "type": "string"
+                  },
+                  "draft_status": {
+                    "type": "string"
+                  },
+                  "campaign_title": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "source_type": {
+                    "type": "string"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "source_file_names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "tone": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "safety": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "party": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "characters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "rules_options": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "player_safe_premise": {
+                    "type": "string"
+                  },
+                  "dm_only_notes": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "session_zero_summary": {
+                    "type": "string"
+                  },
+                  "chat_label": {
+                    "type": "string"
+                  },
+                  "binding_id": {
+                    "type": "string"
+                  },
+                  "binding_status": {
+                    "type": "string"
+                  },
+                  "last_seen_session_id": {
+                    "type": "string"
+                  },
+                  "source_document": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "file_name": {
+                    "type": "string"
+                  },
+                  "file_role": {
+                    "type": "string"
+                  },
+                  "character": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "character_id": {
+                    "type": "string"
+                  },
+                  "character_name": {
+                    "type": "string"
+                  },
+                  "player_name": {
+                    "type": "string"
+                  },
+                  "safety_tone": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "table_expectations": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "allow_existing": {
+                    "type": "boolean"
+                  },
+                  "new_title": {
+                    "type": "string"
+                  },
+                  "character_state": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "character_resource": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "character_condition": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "character_spellcasting": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "active_effect": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "companion_state": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "party_status": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "sheet_sync_issue": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "standing_order": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "rest_event": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "scene_state": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "known_map": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "inventory_item": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "currency": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "attunement": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "target_id": {
+                    "type": "string",
+                    "description": "Stable target ID for roll logging and other route filters."
+                  },
+                  "resource_id": {
+                    "type": "string"
+                  },
+                  "condition_id": {
+                    "type": "string"
+                  },
+                  "effect_id": {
+                    "type": "string"
+                  },
+                  "companion_id": {
+                    "type": "string"
+                  },
+                  "standing_order_id": {
+                    "type": "string"
+                  },
+                  "rest_id": {
+                    "type": "string"
+                  },
+                  "map_id": {
+                    "type": "string"
+                  },
+                  "item_id": {
+                    "type": "string"
+                  },
+                  "owner": {
+                    "type": "string"
+                  },
+                  "subject_id": {
+                    "type": "string"
+                  },
+                  "status_id": {
+                    "type": "string"
+                  },
+                  "npc_memory": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "relationship_beat": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "faction_agenda": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "faction_operation": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "rumor_reputation": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "promise_obligation": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "companion_arc": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "location_memory": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "social_callback": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "living_world_tick": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "npc_id": {
+                    "type": "string"
+                  },
+                  "memory_id": {
+                    "type": "string"
+                  },
+                  "beat_id": {
+                    "type": "string",
+                    "description": "Stable relationship/social beat ID. relationship writes may use this as relationship_id for certification/readback."
+                  },
+                  "faction_id": {
+                    "type": "string"
+                  },
+                  "agenda_id": {
+                    "type": "string"
+                  },
+                  "operation_id": {
+                    "type": "string"
+                  },
+                  "rumor_id": {
+                    "type": "string"
+                  },
+                  "obligation_id": {
+                    "type": "string"
+                  },
+                  "arc_id": {
+                    "type": "string"
+                  },
+                  "callback_id": {
+                    "type": "string"
+                  },
+                  "tick_id": {
+                    "type": "string"
+                  },
+                  "location_id": {
+                    "type": "string"
+                  },
+                  "transaction_id": {
+                    "type": "string",
+                    "description": "Stable ledger transaction ID for currency, attunement, party ledger, and related certification readbacks."
+                  },
+                  "transaction_type": {
+                    "type": "string",
+                    "enum": [
+                      "scene_close",
+                      "adventure_turn_close",
+                      "combat_aftermath",
+                      "loot_resolution",
+                      "xp_award",
+                      "level_up",
+                      "rest",
+                      "settlement_project",
+                      "dungeon_turn",
+                      "published_adventure_conversion",
+                      "inventory_transfer",
+                      "party_pouch_change",
+                      "relationship_shift",
+                      "faction_clock_update",
+                      "map_update",
+                      "milestone_award",
+                      "travel_logistics_close",
+                      "social_faction_close",
+                      "settlement_aging_close",
+                      "entity_status_reconcile",
+                      "companion_resource_close",
+                      "player_safe_lint",
+                      "sync_repair",
+                      "campaign_closure",
+                      "campaign_continuation",
+                      "post_campaign_simulation",
+                      "quiet_life",
+                      "settlement_life",
+                      "thread_maturation",
+                      "legacy_export",
+                      "legacy_import",
+                      "worldline_update",
+                      "threat_agenda",
+                      "declined_hook",
+                      "offscreen_actor_turn",
+                      "ordinary_life",
+                      "property_business",
+                      "civic_life",
+                      "witnessed_event",
+                      "time_passes"
+                    ]
+                  },
+                  "state_preconditions": {
+                    "type": "object"
+                  },
+                  "state_preconditions_json": {
+                    "type": "string"
+                  },
+                  "resource_changes": {
+                    "type": "object"
+                  },
+                  "inventory_changes": {
+                    "type": "object"
+                  },
+                  "currency_changes": {
+                    "type": "object"
+                  },
+                  "time_changes": {
+                    "type": "object"
+                  },
+                  "map_changes": {
+                    "type": "object"
+                  },
+                  "consequence_changes": {
+                    "type": "object"
+                  },
+                  "blocked_reason": {
+                    "type": "string"
+                  },
+                  "combat_validation": {
+                    "type": "string"
+                  },
+                  "combat_roster": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "enemy_placement": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "initiative_state": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "tactical_map": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "source_validation": {
+                    "type": "string"
+                  },
+                  "parity_notes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "alert_state": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "xp_event_id": {
+                    "type": "string"
+                  },
+                  "award_type": {
+                    "type": "string"
+                  },
+                  "achievement_summary": {
+                    "type": "string"
+                  },
+                  "source_context": {
+                    "type": "string"
+                  },
+                  "difficulty_equivalent": {
+                    "type": "string"
+                  },
+                  "base_xp": {
+                    "type": [
+                      "number",
+                      "string"
+                    ]
+                  },
+                  "final_xp": {
+                    "type": [
+                      "number",
+                      "string"
+                    ]
+                  },
+                  "recipients": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "excluded_members": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "reasoning_json": {
+                    "type": "string"
+                  },
+                  "level_up_triggered": {
+                    "type": [
+                      "boolean",
+                      "string"
+                    ]
+                  },
+                  "xp_event": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "party_ledger": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "party_pouch": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "item_or_currency_json": {
+                    "type": "string"
+                  },
+                  "value_json": {
+                    "type": "string"
+                  },
+                  "delta_json": {
+                    "type": "string"
+                  },
+                  "resulting_balance_json": {
+                    "type": "string"
+                  },
+                  "carried_by": {
+                    "type": "string"
+                  },
+                  "restricted": {
+                    "type": "string"
+                  },
+                  "restriction_notes": {
+                    "type": "string"
+                  },
+                  "consent_or_dispute_json": {
+                    "type": "string"
+                  },
+                  "player_safe_summary": {
+                    "type": "string",
+                    "description": "Player-safe compact summary."
+                  },
+                  "legal_status": {
+                    "type": "string"
+                  },
+                  "legal_claim": {
+                    "type": "string"
+                  },
+                  "custodian": {
+                    "type": "string"
+                  },
+                  "bulk_status": {
+                    "type": "string"
+                  },
+                  "transport_status": {
+                    "type": "string"
+                  },
+                  "dispute_status": {
+                    "type": "string"
+                  },
+                  "restricted_use": {
+                    "type": "string"
+                  },
+                  "reward_claim_json": {
+                    "type": "string"
+                  },
+                  "adjustments_json": {
+                    "type": "string"
+                  },
+                  "duplicate_check_hash": {
+                    "type": "string"
+                  },
+                  "provisional_status": {
+                    "type": "string"
+                  },
+                  "advancement_status": {
+                    "type": "string"
+                  },
+                  "chosen_features_json": {
+                    "type": "string"
+                  },
+                  "hp_method": {
+                    "type": "string"
+                  },
+                  "advancement_rationale": {
+                    "type": "string"
+                  },
+                  "player_advice_considered": {
+                    "type": "string"
+                  },
+                  "settlement_board": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "settlement_board_id": {
+                    "type": "string"
+                  },
+                  "settlement_id": {
+                    "type": "string"
+                  },
+                  "public_status": {
+                    "type": "string"
+                  },
+                  "dm_only_status": {
+                    "type": "string"
+                  },
+                  "active_pressures": {
+                    "type": "string"
+                  },
+                  "faction_influence": {
+                    "type": "string"
+                  },
+                  "public_reputation": {
+                    "type": "string"
+                  },
+                  "law_order_status": {
+                    "type": "string"
+                  },
+                  "fear_courage_status": {
+                    "type": "string"
+                  },
+                  "short_term_projects": {
+                    "type": "string"
+                  },
+                  "promises_obligations": {
+                    "type": "string"
+                  },
+                  "open_clocks": {
+                    "type": "string"
+                  },
+                  "offscreen_moves": {
+                    "type": "string"
+                  },
+                  "next_check_trigger": {
+                    "type": "string"
+                  },
+                  "conversion_register_json": {
+                    "type": "string"
+                  },
+                  "reconciliation_required": {
+                    "type": "boolean"
+                  },
+                  "map_state_version": {
+                    "type": "string"
+                  },
+                  "player_known_map_version": {
+                    "type": "string"
+                  },
+                  "stale_map_flag": {
+                    "type": "boolean"
+                  },
+                  "last_verified_scene_id": {
+                    "type": "string"
+                  },
+                  "custody_class": {
+                    "type": "string",
+                    "enum": [
+                      "portable",
+                      "bulky",
+                      "stolen",
+                      "restricted",
+                      "evidence",
+                      "quest",
+                      "prisoner_body",
+                      "magic",
+                      "immobile",
+                      "transport_dependent",
+                      "disputed",
+                      "faction_property",
+                      "other"
+                    ]
+                  },
+                  "evidence_packet_json": {
+                    "type": "string"
+                  },
+                  "legal_authority": {
+                    "type": "string"
+                  },
+                  "return_or_reward_status": {
+                    "type": "string"
+                  },
+                  "resolution_state": {
+                    "type": "string"
+                  },
+                  "obstacle_id": {
+                    "type": "string"
+                  },
+                  "recipient_set_hash": {
+                    "type": "string"
+                  },
+                  "settlement_trigger_source": {
+                    "type": "string",
+                    "enum": [
+                      "public_safety",
+                      "faction_conflict",
+                      "reputation_shift",
+                      "legal_dispute",
+                      "economic_change",
+                      "leadership_change",
+                      "project_started",
+                      "obligation_created",
+                      "threat_revealed",
+                      "threat_removed",
+                      "other"
+                    ]
+                  },
+                  "last_public_event_id": {
+                    "type": "string"
+                  },
+                  "last_dm_only_event_id": {
+                    "type": "string"
+                  },
+                  "companion_advancement_json": {
+                    "type": "string"
+                  },
+                  "last_autonomy_beat_json": {
+                    "type": "string"
+                  },
+                  "closure_unresolved_hooks_json": {
+                    "type": "string"
+                  },
+                  "closure_npc_states_json": {
+                    "type": "string"
+                  },
+                  "closure_loot_claims_json": {
+                    "type": "string"
+                  },
+                  "closure_dm_only_secrets_json": {
+                    "type": "string"
+                  },
+                  "closure_archive_status": {
+                    "type": "string"
+                  },
+                  "watch_order_json": {
+                    "type": "string"
+                  },
+                  "interruptions_json": {
+                    "type": "string"
+                  },
+                  "light_noise_json": {
+                    "type": "string"
+                  },
+                  "vault_integrity_notes_json": {
+                    "type": "string"
+                  },
+                  "entity_status": {
+                    "type": "string"
+                  },
+                  "new_status": {
+                    "type": "string"
+                  },
+                  "prior_status": {
+                    "type": "string"
+                  },
+                  "status_conflict_flag": {
+                    "type": [
+                      "boolean",
+                      "string"
+                    ]
+                  },
+                  "status_resolution_json": {
+                    "type": "string"
+                  },
+                  "milestone_id": {
+                    "type": "string"
+                  },
+                  "story_award_key": {
+                    "type": "string"
+                  },
+                  "travel_supplies_json": {
+                    "type": "string"
+                  },
+                  "marching_order_json": {
+                    "type": "string"
+                  },
+                  "travel_posture_json": {
+                    "type": "string"
+                  },
+                  "light_fuel_json": {
+                    "type": "string"
+                  },
+                  "affected_entities_json": {
+                    "type": "string",
+                    "description": "Structured affected entity list for social/faction/party-ledger validation and readback."
+                  },
+                  "affected_factions_json": {
+                    "type": "string",
+                    "description": "Structured affected faction list for social/faction/party-ledger validation and readback."
+                  },
+                  "relationship_changes_json": {
+                    "type": "string",
+                    "description": "Structured relationship changes packet preserved by Relationship_Ledger and Party_Ledger social/faction closes."
+                  },
+                  "faction_clock_changes_json": {
+                    "type": "string",
+                    "description": "Structured faction/clock changes for social/faction/party ledger closeouts."
+                  },
+                  "no_affected_social_targets_reason": {
+                    "type": "string",
+                    "description": "Required explanation when a social_faction_close has no affected entities, factions, relationships, clocks, or consequences."
+                  },
+                  "time_passed": {
+                    "type": "string"
+                  },
+                  "no_change_reason": {
+                    "type": "string"
+                  },
+                  "dm_only_review_status": {
+                    "type": "string"
+                  },
+                  "checked_text_summary": {
+                    "type": "string"
+                  },
+                  "closure_dm_only_secrets_status": {
+                    "type": "string"
+                  },
+                  "prior_attitude": {
+                    "type": "string"
+                  },
+                  "new_attitude": {
+                    "type": "string"
+                  },
+                  "custody_status": {
+                    "type": "string"
+                  },
+                  "prior_custody_status": {
+                    "type": "string"
+                  },
+                  "evidence_status": {
+                    "type": "string"
+                  },
+                  "prior_evidence_status": {
+                    "type": "string"
+                  },
+                  "resource_changes_json": {
+                    "type": "string"
+                  },
+                  "before_value": {
+                    "type": "string"
+                  },
+                  "prior_value": {
+                    "type": "string"
+                  },
+                  "after_value": {
+                    "type": "string"
+                  },
+                  "reset_on": {
+                    "type": "string"
+                  },
+                  "recovery_rule": {
+                    "type": "string"
+                  },
+                  "rest_event_id": {
+                    "type": "string"
+                  },
+                  "passive_checks_json": {
+                    "type": "string"
+                  },
+                  "scouting": {
+                    "type": "string"
+                  },
+                  "navigation": {
+                    "type": "string"
+                  },
+                  "cargo_transport_json": {
+                    "type": "string"
+                  },
+                  "mounts_json": {
+                    "type": "string"
+                  },
+                  "encumbrance_json": {
+                    "type": "string"
+                  },
+                  "roll_type": {
+                    "type": "string",
+                    "enum": [
+                      "roll",
+                      "check",
+                      "save",
+                      "contest",
+                      "attack",
+                      "damage",
+                      "healing"
+                    ]
+                  },
+                  "expression": {
+                    "type": "string",
+                    "description": "For route=roll/dice_roll: dice expression such as 1d20+5, 2d6+3, 4d6kh3, d20, or"
+                  },
+                  "dice_expression": {
+                    "type": "string"
+                  },
+                  "attack_expr": {
+                    "type": "string",
+                    "description": "For roll_type=attack: attack d20 expression such as 1d20+5."
+                  },
+                  "damage_expr": {
+                    "type": "string",
+                    "description": "For roll_type=attack/damage/healing: damage or healing expression. Critical atta"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "dc": {
+                    "type": "number"
+                  },
+                  "opposing_total": {
+                    "type": "number"
+                  },
+                  "ac": {
+                    "type": "number"
+                  },
+                  "advantage": {
+                    "type": "boolean"
+                  },
+                  "disadvantage": {
+                    "type": "boolean"
+                  },
+                  "hidden": {
+                    "type": "boolean"
+                  },
+                  "precomputed": {
+                    "type": "boolean",
+                    "description": "Must not be true for route=roll/dice_roll. Backend rejects boolean/string precom"
+                  },
+                  "entity_id": {
+                    "type": "string",
+                    "description": "Optional actor/entity ID metadata for rolls and entity-scoped writes."
+                  },
+                  "entity_type": {
+                    "type": "string",
+                    "description": "Optional actor/entity type metadata for rolls and entity-scoped writes."
+                  },
+                  "generated_by": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "string"
+                  },
+                  "rolls_json": {
+                    "type": "string",
+                    "description": "For route=roll_group/bulk_roll, JSON array string of roll packets. For other routes, structured roll details are backend-generated only; do not submit precomputed dice results."
+                  },
+                  "legacy_export": {
+                    "type": "object"
+                  },
+                  "legacy_import": {
+                    "type": "object"
+                  },
+                  "export_id": {
+                    "type": "string"
+                  },
+                  "import_id": {
+                    "type": "string"
+                  },
+                  "export_type": {
+                    "type": "string"
+                  },
+                  "import_type": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "party_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "party_ids_json": {
+                    "type": "string"
+                  },
+                  "player_safe_json": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Player-safe legacy/export/import packet. Must omit DM-only secrets and unreveale"
+                  },
+                  "player_safe_packet": {
+                    "type": "object"
+                  },
+                  "dm_only_json": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "DM-only handoff packet. Not for player-facing export."
+                  },
+                  "dm_only_packet": {
+                    "type": "object"
+                  },
+                  "source_policy_json": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "source_policy": {
+                    "type": "object"
+                  },
+                  "validation_status": {
+                    "type": "string"
+                  },
+                  "approval_status": {
+                    "type": "string"
+                  },
+                  "conversion_notes_json": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "conversion_notes": {
+                    "type": "object"
+                  },
+                  "target_campaign_id": {
+                    "type": "string"
+                  },
+                  "source_campaign_id": {
+                    "type": "string"
+                  },
+                  "accomplishments_summary": {
+                    "type": "string"
+                  },
+                  "accomplishments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "citizenship_property_business": {
+                    "type": "object"
+                  },
+                  "property_business_citizenship": {
+                    "type": "object"
+                  },
+                  "open_threads": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "open_threads_json": {
+                    "type": "string"
+                  },
+                  "worldline_state": {
+                    "type": "object"
+                  },
+                  "worldline": {
+                    "type": "object"
+                  },
+                  "threat_agenda": {
+                    "type": "object"
+                  },
+                  "declined_hook": {
+                    "type": "object"
+                  },
+                  "ignored_hook": {
+                    "type": "object"
+                  },
+                  "offscreen_actor_turn": {
+                    "type": "object"
+                  },
+                  "offscreen_turn": {
+                    "type": "object"
+                  },
+                  "ordinary_life_state": {
+                    "type": "object"
+                  },
+                  "ordinary_life": {
+                    "type": "object"
+                  },
+                  "property_business": {
+                    "type": "object"
+                  },
+                  "business": {
+                    "type": "object"
+                  },
+                  "property": {
+                    "type": "object"
+                  },
+                  "civic_status": {
+                    "type": "object"
+                  },
+                  "civic_life": {
+                    "type": "object"
+                  },
+                  "witnessed_event": {
+                    "type": "object"
+                  },
+                  "witness_event": {
+                    "type": "object"
+                  },
+                  "thread_maturation": {
+                    "type": "object"
+                  },
+                  "worldline_id": {
+                    "type": "string"
+                  },
+                  "threat_id": {
+                    "type": "string"
+                  },
+                  "threat_name": {
+                    "type": "string"
+                  },
+                  "current_phase": {
+                    "type": "string"
+                  },
+                  "visible_signs_json": {
+                    "type": "string"
+                  },
+                  "hidden_plan_json": {
+                    "type": "string"
+                  },
+                  "next_move_if_unopposed": {
+                    "type": "string"
+                  },
+                  "next_move_if_opposed": {
+                    "type": "string"
+                  },
+                  "consequences_by_stage_json": {
+                    "type": "string"
+                  },
+                  "intervention_points_json": {
+                    "type": "string"
+                  },
+                  "hook_id": {
+                    "type": "string"
+                  },
+                  "hook_summary": {
+                    "type": "string"
+                  },
+                  "player_choice": {
+                    "type": "string"
+                  },
+                  "converted_to_thread_id": {
+                    "type": "string"
+                  },
+                  "who_else_cares_json": {
+                    "type": "string"
+                  },
+                  "next_offscreen_actor": {
+                    "type": "string"
+                  },
+                  "visible_followup_json": {
+                    "type": "string"
+                  },
+                  "turn_id": {
+                    "type": "string"
+                  },
+                  "actor_id": {
+                    "type": "string",
+                    "description": "Stable actor/entity ID for roll logging and combat audit."
+                  },
+                  "actor_type": {
+                    "type": "string"
+                  },
+                  "actor_goal": {
+                    "type": "string"
+                  },
+                  "action_summary": {
+                    "type": "string"
+                  },
+                  "resources_used_json": {
+                    "type": "string"
+                  },
+                  "opposition_json": {
+                    "type": "string"
+                  },
+                  "outcome_state": {
+                    "type": "string"
+                  },
+                  "visible_effect_json": {
+                    "type": "string"
+                  },
+                  "hidden_effect_json": {
+                    "type": "string"
+                  },
+                  "linked_thread_id": {
+                    "type": "string"
+                  },
+                  "linked_threat_id": {
+                    "type": "string"
+                  },
+                  "life_id": {
+                    "type": "string"
+                  },
+                  "life_mode": {
+                    "type": "string"
+                  },
+                  "daily_routine_json": {
+                    "type": "string"
+                  },
+                  "income_expense_json": {
+                    "type": "string"
+                  },
+                  "projects_json": {
+                    "type": "string"
+                  },
+                  "risks_json": {
+                    "type": "string"
+                  },
+                  "joys_json": {
+                    "type": "string"
+                  },
+                  "current_scene_seed": {
+                    "type": "string"
+                  },
+                  "property_id": {
+                    "type": "string"
+                  },
+                  "owner_id": {
+                    "type": "string"
+                  },
+                  "property_type": {
+                    "type": "string"
+                  },
+                  "business_name": {
+                    "type": "string"
+                  },
+                  "business_status": {
+                    "type": "string"
+                  },
+                  "staff_json": {
+                    "type": "string"
+                  },
+                  "customers_json": {
+                    "type": "string"
+                  },
+                  "suppliers_json": {
+                    "type": "string"
+                  },
+                  "opportunities_json": {
+                    "type": "string"
+                  },
+                  "civic_id": {
+                    "type": "string"
+                  },
+                  "status_summary": {
+                    "type": "string"
+                  },
+                  "rights_obligations_json": {
+                    "type": "string"
+                  },
+                  "council_factions_json": {
+                    "type": "string"
+                  },
+                  "local_law_json": {
+                    "type": "string"
+                  },
+                  "active_petitions_json": {
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "type": "string"
+                  },
+                  "event_summary": {
+                    "type": "string"
+                  },
+                  "what_pc_can_notice": {
+                    "type": "string"
+                  },
+                  "player_response": {
+                    "type": "string"
+                  },
+                  "visible_consequence_json": {
+                    "type": "string"
+                  },
+                  "hidden_consequence_json": {
+                    "type": "string"
+                  },
+                  "thread_id": {
+                    "type": "string"
+                  },
+                  "thread_summary": {
+                    "type": "string"
+                  },
+                  "maturity_stage": {
+                    "type": "string",
+                    "enum": [
+                      "Background Color",
+                      "Thread",
+                      "Pressure",
+                      "Opportunity",
+                      "Complication",
+                      "Arc Candidate",
+                      "Adventure Arc",
+                      "Dormant",
+                      "Resolved"
+                    ]
+                  },
+                  "previous_stage": {
+                    "type": "string"
+                  },
+                  "pressure_json": {
+                    "type": "string"
+                  },
+                  "opportunity_json": {
+                    "type": "string"
+                  },
+                  "complication_json": {
+                    "type": "string"
+                  },
+                  "arc_candidate_json": {
+                    "type": "string"
+                  },
+                  "player_buy_in_status": {
+                    "type": "string",
+                    "enum": [
+                      "not_asked",
+                      "offered",
+                      "accepted",
+                      "declined",
+                      "deferred"
+                    ]
+                  },
+                  "clear_in_fiction_commitment": {
+                    "type": "boolean"
+                  },
+                  "next_tick_trigger": {
+                    "type": "string"
+                  },
+                  "time_state_json": {
+                    "type": "string"
+                  },
+                  "no_followup_reason": {
+                    "type": "string"
+                  },
+                  "current_value": {
+                    "type": "string",
+                    "description": "Current numeric/string clock/resource value. For clock writes this aliases to Clock_Log.value."
+                  },
+                  "max_value": {
+                    "type": "string",
+                    "description": "Maximum value for clocks/resources."
+                  },
+                  "charges": {
+                    "type": "string"
+                  },
+                  "max_charges": {
+                    "type": "string"
+                  },
+                  "spent": {
+                    "type": "string"
+                  },
+                  "recovered": {
+                    "type": "string"
+                  },
+                  "provisional": {
+                    "type": "boolean"
+                  },
+                  "resource_type": {
+                    "type": "string"
+                  },
+                  "resource_label": {
+                    "type": "string"
+                  },
+                  "source_entity": {
+                    "type": "string"
+                  },
+                  "target_entity": {
+                    "type": "string"
+                  },
+                  "relationship_delta_json": {
+                    "type": "string",
+                    "description": "Structured relationship delta packet preserved by Relationship_Ledger."
+                  },
+                  "beat_type": {
+                    "type": "string",
+                    "description": "Relationship/social beat category."
+                  },
+                  "attitude_before": {
+                    "type": "string"
+                  },
+                  "attitude_after": {
+                    "type": "string"
+                  },
+                  "trust_delta": {
+                    "type": "string",
+                    "description": "Trust shift to preserve in Relationship_Ledger."
+                  },
+                  "fear_delta": {
+                    "type": "string",
+                    "description": "Fear shift to preserve in Relationship_Ledger."
+                  },
+                  "obligation_delta": {
+                    "type": "string",
+                    "description": "Obligation shift to preserve in Relationship_Ledger."
+                  },
+                  "party_pouch_json": {
+                    "type": "string"
+                  },
+                  "party_ledger_policy_json": {
+                    "type": "string"
+                  },
+                  "coin_weight_policy": {
+                    "type": "string"
+                  },
+                  "resources_json": {
+                    "type": "string"
+                  },
+                  "item_name": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "string"
+                  },
+                  "unit_weight_lb": {
+                    "type": "string"
+                  },
+                  "total_weight_lb": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Value or amount; for clock writes, current_value is preferred but value is preserved as Clock_Log.value."
+                  },
+                  "value_detail": {
+                    "type": "string"
+                  },
+                  "item_tags_json": {
+                    "type": "string"
+                  },
+                  "consumable": {
+                    "type": "boolean"
+                  },
+                  "uses_or_days": {
+                    "type": "string"
+                  },
+                  "merchant_source": {
+                    "type": "string"
+                  },
+                  "purchase_price_json": {
+                    "type": "string"
+                  },
+                  "ambient_pulse_json": {
+                    "type": "string"
+                  },
+                  "weather_environment_json": {
+                    "type": "string"
+                  },
+                  "weather_environment": {
+                    "type": "object"
+                  },
+                  "weather_id": {
+                    "type": "string"
+                  },
+                  "route_id": {
+                    "type": "string"
+                  },
+                  "time_period": {
+                    "type": "string"
+                  },
+                  "weather_condition": {
+                    "type": "string"
+                  },
+                  "temperature_band": {
+                    "type": "string"
+                  },
+                  "visibility_level": {
+                    "type": "string"
+                  },
+                  "wind": {
+                    "type": "string"
+                  },
+                  "precipitation": {
+                    "type": "string"
+                  },
+                  "road_condition": {
+                    "type": "string"
+                  },
+                  "travel_effect_json": {
+                    "type": "string"
+                  },
+                  "camp_effect_json": {
+                    "type": "string"
+                  },
+                  "supply_effect_json": {
+                    "type": "string"
+                  },
+                  "mood_json": {
+                    "type": "string"
+                  },
+                  "logistics_state": {
+                    "type": "object"
+                  },
+                  "logistics_id": {
+                    "type": "string"
+                  },
+                  "party_id": {
+                    "type": "string"
+                  },
+                  "food_days": {
+                    "type": "string"
+                  },
+                  "water_days": {
+                    "type": "string"
+                  },
+                  "light_sources_json": {
+                    "type": "string"
+                  },
+                  "carried_weight_json": {
+                    "type": "string"
+                  },
+                  "containers_json": {
+                    "type": "string"
+                  },
+                  "mounts_vehicles_json": {
+                    "type": "string"
+                  },
+                  "bulky_cargo_json": {
+                    "type": "string"
+                  },
+                  "travel_warnings_json": {
+                    "type": "string"
+                  },
+                  "travel_segment": {
+                    "type": "object"
+                  },
+                  "segment_id": {
+                    "type": "string"
+                  },
+                  "origin": {
+                    "type": "string"
+                  },
+                  "destination": {
+                    "type": "string"
+                  },
+                  "distance": {
+                    "type": "string"
+                  },
+                  "traffic_level": {
+                    "type": "string"
+                  },
+                  "safety_level": {
+                    "type": "string"
+                  },
+                  "threat_pressure_json": {
+                    "type": "string"
+                  },
+                  "supply_delta_json": {
+                    "type": "string"
+                  },
+                  "result_summary": {
+                    "type": "string"
+                  },
+                  "ambient_interaction": {
+                    "type": "object"
+                  },
+                  "interaction_id": {
+                    "type": "string"
+                  },
+                  "interaction_type": {
+                    "type": "string"
+                  },
+                  "trigger": {
+                    "type": "string"
+                  },
+                  "npc_role": {
+                    "type": "string"
+                  },
+                  "possible_hooks_json": {
+                    "type": "string"
+                  },
+                  "not_forced": {
+                    "type": "boolean"
+                  },
+                  "followup_status": {
+                    "type": "string"
+                  },
+                  "npc_availability": {
+                    "type": "object"
+                  },
+                  "usual_places_json": {
+                    "type": "string"
+                  },
+                  "active_hours_json": {
+                    "type": "string"
+                  },
+                  "current_mood": {
+                    "type": "string"
+                  },
+                  "relationship_to_pc": {
+                    "type": "string"
+                  },
+                  "reason_to_approach_json": {
+                    "type": "string"
+                  },
+                  "reason_to_avoid_json": {
+                    "type": "string"
+                  },
+                  "last_seen": {
+                    "type": "string"
+                  },
+                  "next_possible_contact": {
+                    "type": "string"
+                  },
+                  "merchant_stock": {
+                    "type": "object"
+                  },
+                  "merchant_id": {
+                    "type": "string"
+                  },
+                  "merchant_name": {
+                    "type": "string"
+                  },
+                  "stock_json": {
+                    "type": "string"
+                  },
+                  "services_json": {
+                    "type": "string"
+                  },
+                  "restrictions_json": {
+                    "type": "string"
+                  },
+                  "restock_cadence": {
+                    "type": "string"
+                  },
+                  "supply_pressure_json": {
+                    "type": "string"
+                  },
+                  "price_modifiers_json": {
+                    "type": "string"
+                  },
+                  "refusal_reasons_json": {
+                    "type": "string"
+                  },
+                  "quest_id": {
+                    "type": "string",
+                    "description": "Stable quest ID for route=quest."
+                  },
+                  "clock_id": {
+                    "type": "string",
+                    "description": "Stable clock ID for route=clock."
+                  },
+                  "ruling_id": {
+                    "type": "string",
+                    "description": "Stable ruling ID for route=ruling."
+                  },
+                  "topic": {
+                    "type": "string",
+                    "description": "Ruling topic/title for route=ruling."
+                  },
+                  "issue_id": {
+                    "type": "string",
+                    "description": "Stable sheet sync issue ID. status_id remains compatibility alias."
+                  },
+                  "secret_id": {
+                    "type": "string",
+                    "description": "Stable DM-only secret ID. target_id remains compatibility alias."
+                  },
+                  "attunement_id": {
+                    "type": "string",
+                    "description": "Compatibility alias for attunement ledger transaction_id."
+                  },
+                  "default_visibility": {
+                    "type": "string",
+                    "description": "Campaign default visibility alias; preserves campaign visibility intent."
+                  },
+                  "condition": {
+                    "type": "string",
+                    "description": "Condition name alias for character_condition writes."
+                  },
+                  "ended_at": {
+                    "type": "string",
+                    "description": "Lifecycle end timestamp for conditions/effects."
+                  },
+                  "end_reason": {
+                    "type": "string",
+                    "description": "Reason a condition/effect was ended or reconciled."
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "description": "Lifecycle active flag for conditions/effects."
+                  },
+                  "party_status_id": {
+                    "type": "string",
+                    "description": "Stable party status ID alias for status_id."
+                  },
+                  "error_id": {
+                    "type": "string",
+                    "description": "Stable Sync_Errors route-native ID."
+                  },
+                  "derived_ac": {
+                    "type": "object",
+                    "description": "Derived AC packet for character_state certification readback."
+                  },
+                  "attacks": {
+                    "type": "array",
+                    "description": "Attack packet list for character_state certification readback.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "attack_bonus": {
+                          "type": "string"
+                        },
+                        "damage": {
+                          "type": "string"
+                        },
+                        "damage_type": {
+                          "type": "string"
+                        },
+                        "range": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "notes": {
+                          "type": "string"
+                        },
+                        "weapon_properties": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "inventory_summary": {
+                    "type": "object",
+                    "description": "Inventory summary packet for character_state certification readback."
+                  },
+                  "player_safe": {
+                    "type": "object",
+                    "description": "Player-safe JSON object for routes that mirror visible summaries."
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Lifecycle/status value for records that support it, such as active, ended, cleared, reconciled."
+                  },
+                  "source": {
+                    "type": "string",
+                    "description": "Source/provenance alias for condition/effect/resource records; source_context remains compatibility alias."
+                  },
+                  "condition_name": {
+                    "type": "string",
+                    "description": "Condition name alias for character_condition writes."
+                  },
+                  "beat_summary": {
+                    "type": "string",
+                    "description": "Compact relationship/social beat summary."
+                  },
+                  "relationship_id": {
+                    "type": "string",
+                    "description": "Stable relationship ledger ID. May also identify a specific relationship beat when beat_id is not supplied."
+                  },
+                  "resolved_at": {
+                    "type": "string",
+                    "description": "Timestamp when a sync issue/error is resolved or superseded."
+                  },
+                  "resolution_summary": {
+                    "type": "string",
+                    "description": "Compact explanation of how the sync issue/error was resolved."
+                  },
+                  "superseded_by": {
+                    "type": "string",
+                    "description": "ID of the issue/error/record that supersedes this one."
+                  },
+                  "compact": {
+                    "type": "boolean",
+                    "description": "When true on compatible reads/state requests, requests compact state behavior."
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "description": "Idempotency key for roll/write operations; duplicate roll request_id returns existing Roll_Log result rather than rolling again."
+                  },
+                  "batch_id": {
+                    "type": "string",
+                    "description": "Shared ID for roll_group/bulk_roll batches."
+                  },
+                  "roll_id": {
+                    "type": "string",
+                    "description": "Per-roll ID inside a roll_group/bulk_roll payload."
+                  },
+                  "roll_group": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "description": "Array of roll packets for route=roll_group or bulk_roll."
+                  },
+                  "advantage_state": {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "advantage",
+                      "disadvantage"
+                    ],
+                    "description": "First-class advantage state for roll_type check/save/contest/attack. Preserves simple d20 expression validation."
+                  },
+                  "bonus_dice": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "expr": {
+                              "type": "string"
+                            },
+                            "expression": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "description": "Optional bonus dice such as Bless. Use with simple d20 attack/check/save expressions; backend rolls and logs components."
+                  },
+                  "bonus_label": {
+                    "type": "string",
+                    "description": "Label for simple bonus dice strings, such as Bless."
+                  },
+                  "actor": {
+                    "type": "string",
+                    "description": "Actor display name for roll logging and scene/audit metadata."
+                  },
+                  "target": {
+                    "type": "string",
+                    "description": "Target display name for roll logging and combat audit."
+                  },
+                  "target_route": {
+                    "type": "string",
+                    "description": "For route=validate_payload, the route whose payload should be validated without writing."
+                  },
+                  "payload": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "For route=validate_payload, dry-run payload to check accepted/rejected fields."
+                  },
+                  "current_location": {
+                    "type": "string",
+                    "description": "Scene/current-state location alias; accepted on scene_state along with location_id."
+                  },
+                  "level": {
+                    "description": "Character/companion level; companion_state also maps level from resources_json when top-level omitted."
+                  },
+                  "role": {
+                    "description": "Role or companion tactical/social role; companion_state also maps from resources_json when top-level omitted."
+                  },
+                  "current_hp": {
+                    "description": "Current HP; companion_state also maps current_hp/hp_current from resources_json when top-level omitted."
+                  },
+                  "max_hp": {
+                    "description": "Maximum HP; companion_state also maps max_hp/hp_max from resources_json when top-level omitted."
+                  },
+                  "setup_phase_json": {
+                    "type": "string",
+                    "description": "JSON setup phase packet for phase-gated Session Zero drafts."
+                  },
+                  "validation_json": {
+                    "type": "string",
+                    "description": "JSON validation packet for setup draft readiness, sheet status, companion agency, and secret authorship."
+                  },
+                  "hook_status": {
+                    "type": "string",
+                    "description": "Session Zero hook status; use deferred_until_after_session_zero during setup."
+                  },
+                  "readback_status": {
+                    "type": "string",
+                    "description": "Setup draft readback status such as not_yet_read_back, ready, stale, or blocked."
+                  },
+                  "setup_phase": {
+                    "description": "Object form of setup_phase_json; current phase, completed phases, blockers, provisional fields, and hook status."
+                  },
+                  "validation": {
+                    "description": "Object form of validation_json; readiness, sheet, companion, and secret-authorship checks."
+                  },
+                  "logistics": {
+                    "description": "Session Zero logistics fanout packet for logistics_state."
+                  },
+                  "standing_orders": {
+                    "description": "Session Zero standing orders fanout array."
+                  },
+                  "relationship_seeds": {
+                    "description": "Session Zero relationship beat seed array for shared history, trust, tension, or obligations."
+                  }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "description": "Write payload."
+              },
+              "examples": {
+                "deltaEvent": {
+                  "summary": "Write a campaign delta",
+                  "value": {
+                    "campaign_id": "default",
+                    "event_kind": "delta",
+                    "visibility": "player_safe",
+                    "event_type": "campaign_seed",
+                    "summary": "Created a test campaign event.",
+                    "state_patch": {
+                      "player_safe": {
+                        "recap": "The test campaign exists."
+                      },
+                      "dm_only": {}
+                    }
+                  }
+                },
+                "rollEvent": {
+                  "summary": "Write a roll",
+                  "value": {
+                    "campaign_id": "default",
+                    "event_kind": "roll",
+                    "visibility": "dm_only",
+                    "label": "Hidden patrol check",
+                    "expression": "1d20",
+                    "roll_type": "hidden",
+                    "total": 14,
+                    "success": true
+                  }
+                },
+                "deleteCampaignDryRun": {
+                  "summary": "Preview campaign deletion",
+                  "value": {
+                    "campaign_id": "default",
+                    "dry_run": true,
+                    "delete_mode": "hard_delete"
+                  }
+                },
+                "deleteCampaignPermanent": {
+                  "summary": "Permanently delete a campaign",
+                  "value": {
+                    "campaign_id": "default",
+                    "confirm_campaign_id": "default",
+                    "dry_run": false,
+                    "delete_mode": "hard_delete",
+                    "include_sync_errors": true
+                  }
+                },
+                "vault_backed_check_roll": {
+                  "summary": "Generate and log a Vault-backed ability check",
+                  "value": {
+                    "campaign_id": "GDMU_WORKBENCH_TEST",
+                    "session_id": "session-example",
+                    "scene_id": "scene-example",
+                    "roll_type": "check",
+                    "name": "Dexterity (Stealth)",
+                    "expression": "1d20+5",
+                    "dc": 15,
+                    "advantage": false,
+                    "hidden": false
+                  }
+                },
+                "vault_backed_attack_roll": {
+                  "summary": "Generate and log a Vault-backed attack and damage",
+                  "value": {
+                    "campaign_id": "GDMU_WORKBENCH_TEST",
+                    "session_id": "session-example",
+                    "scene_id": "scene-example",
+                    "roll_type": "attack",
+                    "name": "Longsword",
+                    "attack_expr": "1d20+6",
+                    "ac": 16,
+                    "damage_expr": "1d8+4",
+                    "hidden": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Vault write response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "route": {
+                      "type": "string"
+                    },
+                    "campaign_id": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "validation_status": {
+                      "type": "string",
+                      "description": "Optional semantic validation status returned by hardened routes."
+                    },
+                    "verified_absent": {
+                      "type": "boolean",
+                      "description": "For delete_campaign result data: true only when no scoped rows remain."
+                    },
+                    "remaining_rows": {
+                      "type": "integer",
+                      "description": "For delete_campaign result data: campaign-scoped rows remaining after delete verification."
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "description": "Write Campaign Vault records. The route is supplied as a query parameter only; request body contains the route payload fields. v3.1.10.16: campaign_id is not globally required because setup_draft and validation routes may run before permanent campaign commit. Route-specific backend validation still requires campaign_id for ordinary campaign-owned writes."
+      }
+    }
+  }
+}

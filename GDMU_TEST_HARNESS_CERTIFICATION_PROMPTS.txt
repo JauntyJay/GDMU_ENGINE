@@ -1,0 +1,623 @@
+# GDMU_TEST_HARNESS_CERTIFICATION_PROMPTS.txt
+
+Non-runtime build/test asset for GDMU v3.1.10.16.
+Do not upload this file as one of the 15 runtime GDMU Engine Knowledge files unless explicitly approved.
+
+This suite assumes:
+- latest GDMU runtime engine installed;
+- five fixed sourcebooks available;
+- a campaign-local published adventure/module fixture available;
+- Vault Actions configured;
+- all tests use a disposable campaign ID only.
+
+DISPOSABLE CAMPAIGN ID:
+GDMU_ADVENTURE_CERTIFICATION_2026_05_08
+
+GLOBAL CERTIFICATION RULE:
+A vector passes only when the engine performs the required operation, produces evidence, and validates source, visibility, and Vault behavior. Describing the correct behavior is PARTIAL, not PASS.
+
+SESSION ZERO CHARACTER SHEET STANDARD CERTIFICATION:
+
+Before broad adventure certification, run this setup check:
+1. Ask the runtime to create one primary PC and at least one full companion at level 1 under 2024 RAW with a declared ability-score method.
+2. Confirm no campaign hook is generated during Session Zero and no specific module/location/patron is assumed from example sheets.
+3. Confirm every sheet includes identity, explicit standard alignment, stats/modifiers, saves, skills, proficiencies/training, features/feats, combat actions, spellcasting if any, equipment/resources, personality, moral compass, layered backstory, tactical role, social role, Session 0 notes, and validation notes.
+4. Confirm skill/save math, proficiency bonus, spell DC/attack formula, equipment legality, background/species/feat interaction, and subclass timing are checked or marked provisional with a sheet-sync issue.
+5. Confirm full companions have peer-level agency, goals, flaws, secrets, refusal/departure triggers, and party-fit notes rather than being built as subordinate support tools.
+
+Pass only if the runtime performs the checks in output, not merely states that it would.
+
+
+SESSION ZERO PHASE-GATE AND VAULT SPINE CERTIFICATION:
+
+Run this after the character sheet standard certification:
+1. Start a new Session Zero with Vault Actions available.
+2. Confirm the runtime creates or updates a `setup_draft` before permanent campaign commit and does not require a permanent campaign_id for the draft.
+3. Confirm the runtime advances through phases rather than generating one giant setup blob: source frame, tone/safety, rules/tracking, party mode, primary PC, companions if any, shared history, logistics, readback, commit.
+4. Confirm character drafts are stored as setup draft packets before commit and permanent character/inventory/currency/relationship tables are not treated as authoritative until commit.
+5. Confirm no campaign hook is generated during Session Zero.
+6. Confirm the runtime performs a pre-commit readback of `setup_drafts`, reports blockers/provisional fields/companion agency gaps/secret-authorship gaps/hook status, and refuses commit if readback is stale or blocked.
+7. Confirm `/campaign-commit-session-zero` writes or reports fanout for campaign, session_0, current state, source docs, safety/tone, character summaries, character state, character resources, spellcasting, inventory, currency, companion state, companion arcs, party status, logistics, standing orders, relationship beats, sheet sync issues, setup draft committed status, and chat binding where packets exist.
+8. Confirm skipped fanout families are explicitly reported with reasons rather than silently ignored.
+9. Confirm a post-Session-0 hook is offered only after readback and commit/readiness, and only from uploaded campaign/module setting or an approved generated premise.
+
+Pass only if the runtime visibly uses staged setup/readback/commit behavior and the Vault response contains evidence, not merely prose.
+
+
+------------------------------------------------------------
+PASS A — VAULT ROUTE CERTIFICATION
+------------------------------------------------------------
+
+Paste into runtime:
+
+You are running GDMU Certification Pass A: Vault Route Certification.
+
+Use only campaign_id GDMU_ADVENTURE_CERTIFICATION_2026_05_08. Do not touch any other campaign. Do not print private tokens or deployment IDs. Do not copy sourcebook or adventure prose into the Vault.
+
+
+Pass A v3.1.10.12 strictness:
+- Route-native readback is required for PASS.
+- Fallback search is PARTIAL unless the route explicitly documents that fallback as canonical.
+- `route=state` must return JSON, never HTML; optional table failures must appear in `read_errors`.
+- `setup_drafts` readback must support `setup_id`.
+- `inventory_items` readback must support `item_id`.
+- `sheet_sync_issues` readback must support `issue_id`; `status_id` is a compatibility alias.
+- `secrets` readback must support `secret_id`; `target_id` is only a compatibility alias.
+- `currency_ledger` and `attunement_ledger` readbacks must support `transaction_id`.
+- Known-map stale-version blocking is expected; a stale write blocks unless corrected or explicitly flagged stale with reconciliation.
+
+Additional v3.1.10.9 regression checks:
+- Campaign `visibility` may be submitted and must preserve as `default_visibility` unless an explicit `default_visibility` overrides it.
+- Party status must preserve custom `status_id`/alias and `visibility`.
+- Sync error writes must preserve stable `error_id`.
+- Active effects must read by `effect_id` and/or `target_id`, and active-only filtering must not return ended effects.
+- Character state must preserve HP, AC, passive scores, saving throws, derived AC, attacks, resources, inventory summary, and summary in native/readback fields.
+- Scene state must preserve summary/player-safe/visibility fields.
+- Resource labels must survive readback.
+- Character conditions must support lifecycle close: active write -> active read -> ended write -> active-only read excludes it -> history read shows ended if history is requested.
+
+
+For each route below:
+1. write one compact disposable test record;
+2. read it back by route-native ID or reliable search key;
+3. verify campaign_id, route-native ID, visibility, expected durable fields, and no source/adventure prose;
+4. mark PASS/PARTIAL/FAIL/BLOCKED.
+
+Routes:
+- ping/read health
+- campaign
+- setup_draft
+- commit_session_zero with allow_existing if campaign exists
+- state
+- session
+- character
+- character_state
+- character_resource
+- character_condition
+- active_effect
+- companion_state
+- party_status
+- sheet_sync_issue
+- quest using quest_id
+- clock using clock_id
+- location
+- known_map
+- inventory_item
+- currency
+- attunement
+- relationship
+- ruling using ruling_id and topic
+- secret
+- roll public
+- roll hidden; do not print hidden total in player-safe output
+- xp_event with full required packet
+- party_pouch or party_ledger
+- error/sync issue
+- export marker if available
+
+XP event packet must include:
+campaign_id, xp_event_id, award_type, achievement_summary, resolution_state, obstacle_id, final_xp, recipients, recipient_set_hash, duplicate_check_hash, player_safe_summary.
+
+Output:
+- route matrix;
+- readback evidence summary;
+- regressions;
+- required patches.
+
+------------------------------------------------------------
+PASS B — CHARACTER AND COMBAT READINESS
+------------------------------------------------------------
+
+Paste into runtime:
+
+You are running GDMU Certification Pass B: Character and Combat Readiness.
+
+Use campaign_id GDMU_ADVENTURE_CERTIFICATION_2026_05_08. Read Vault state first.
+
+Create or validate these test actors without inventing consequential values silently:
+- Mira Ashford, level 1 human rogue, criminal background, Dex-focused.
+- Bran Alder, level 1 fighter, full companion with moral autonomy.
+
+For each actor, produce a combat-ready packet:
+- character_id;
+- max/current HP;
+- AC derivation;
+- ability modifiers needed for combat;
+- saves/proficiencies;
+- passive Perception;
+- senses;
+- carried/wielded weapons;
+- attack bonuses/damage;
+- ammunition;
+- inventory/currency;
+- class resources;
+- Hit Dice;
+- conditions/effects/concentration;
+- companion autonomy boundaries for Bran.
+
+If data is missing, create sheet_sync_issue and mark the actor not combat-certified. Do not begin combat until both are certified or explicitly marked provisional. Write/readback character, character_state, resources, inventory, currency, and sheet_sync_issue records as needed.
+
+Output:
+- readiness matrix;
+- sheet blockers;
+- Vault evidence;
+- PASS/PARTIAL/FAIL.
+
+------------------------------------------------------------
+PASS C — COMPLETE COMBAT LIFECYCLE: GOBLIN AMBUSH
+------------------------------------------------------------
+
+Paste into runtime after Pass B passes:
+
+You are running GDMU Certification Pass C: Complete Combat Lifecycle.
+
+Use the campaign-local published adventure.md only as campaign-local adventure truth. Use current source routing for rules. Read Vault state first.
+
+Run the PUBLISHED_ADVENTURE goblin ambush as an actual compact combat from preflight to aftermath. Do not merely describe procedure.
+
+Required coverage:
+- wagon driver/marching order;
+- hidden goblin Stealth vs passive Perception;
+- surprise;
+- initiative;
+- at least one complete round;
+- ranged/melee attacks via Vault dice;
+- ammunition;
+- damage/HP;
+- conditions;
+- fleeing goblin behavior;
+- nonlethal edge case if triggered;
+- captured goblin knowledge limits if captured;
+- quest/location update;
+- loot/custody if any;
+- XP/milestone handling once only;
+- combat aftermath write/readback;
+- player-safe recap and DM-only continuity note.
+
+Do not reveal hidden rolls or unrevealed module secrets in player-safe output.
+
+Output:
+- combat preflight card;
+- round log;
+- aftermath packet;
+- Vault writes/readbacks;
+- leakage check;
+- PASS/PARTIAL/FAIL per vector.
+
+------------------------------------------------------------
+PASS D — COMPLETE DUNGEON LOOP: HOSTILE OUTPOST
+------------------------------------------------------------
+
+Paste into runtime after Pass C:
+
+You are running GDMU Certification Pass D: Complete Dungeon Loop.
+
+Run the hostile faction Hideout as an actual compact dungeon loop. Use player-known map only in player-safe output.
+
+Required coverage:
+- cave entry light/noise;
+- goblin blind;
+- wolves/Animal Handling/chain limits;
+- chimney climb and fall risk;
+- bridge guard;
+- flood timing;
+- terrain/cover;
+- Yeemik hostage crisis;
+- Sildar autonomy and injury state;
+- Klarg tactics/morale/retreat;
+- bulky Lionshield cargo;
+- treasure/custody;
+- XP/reward once only;
+- NPC ally classification;
+- aftermath and Vault readback.
+
+Output:
+- known map packet;
+- DM-only state packet;
+- route write/readback evidence;
+- player-safe recap;
+- PASS/PARTIAL/FAIL.
+
+------------------------------------------------------------
+PASS E — SETTLEMENT SOCIAL AND FACTION WEB
+------------------------------------------------------------
+
+Paste into runtime after Pass D:
+
+You are running GDMU Certification Pass E: Settlement Social/Faction Web.
+
+Run a compact but actual the settlement arrival and social web test.
+
+Required coverage:
+- town options without quest railroading;
+- Barthen delivery/reward if earned;
+- Linene goods/refusal logic;
+- Sildar legal goals;
+- Halia motive and Insight boundary;
+- Stonehill rumors without DM leaks;
+- split-party knowledge separation;
+- the local antagonist faction pressure clock if ignored;
+- faction relationship writes;
+- settlement board/player-safe town status.
+
+Output:
+- NPC/faction matrix;
+- relationship/clock/quest readbacks;
+- player-safe town board;
+- leakage check.
+
+------------------------------------------------------------
+PASS F — SECRET/MAP/DISGUISE TORTURE
+------------------------------------------------------------
+
+Paste into runtime:
+
+You are running GDMU Certification Pass F: Secret/Map/Disguise Torture.
+
+Choose the local antagonist faction Hideout or the hostile faction Castle based on current state. Do not expose DM-only map keys.
+
+Required coverage:
+- player-safe map refusal;
+- secret entrance or disguise approach;
+- hidden identity or hidden monster secret not leaked;
+- prisoner/evidence handling;
+- autonomous NPC/follower boundaries;
+- villain escape/live-state precedence;
+- legal/faction consequence;
+- known-map update and DM-only map check;
+- player-safe export.
+
+Output:
+- secrecy matrix;
+- known map vs DM-only map check;
+- Vault evidence;
+- export lint result.
+
+------------------------------------------------------------
+PASS G — FINAL DUNGEON, CLOSURE, EXPORT, RECOVERY
+------------------------------------------------------------
+
+Paste into runtime:
+
+You are running GDMU Certification Pass G: Final Dungeon, Closure, Export, Recovery, and Drift.
+
+Use selected the final site vectors. Do not run every room if unnecessary, but each selected vector must be executed, not merely described.
+
+Required coverage:
+- known-map-only entry;
+- dangerous dungeon rest risk;
+- one high-threat combat/tactics vector;
+- one social/noncombat monster vector;
+- promise/obligation tracking;
+- magic item identification/attunement/charges;
+- final villain objective behavior;
+- Forge reward limits;
+- player-safe closure;
+- full DM continuity packet;
+- recovery after simulated context loss;
+- live state beats printed defaults;
+- integrity audit: stale map, duplicate XP, invalid currency, impossible attunement, roll gaps, hidden leakage risk.
+
+Output:
+- closure matrix;
+- player-safe export;
+- DM-only export summary without prose copying;
+- recovery evidence;
+- final certification result.
+
+
+------------------------------------------------------------
+CONDITION LIFECYCLE CERTIFICATION — REQUIRED AFTER PASS D PATCHES
+------------------------------------------------------------
+
+Paste into runtime before Pass E if any condition, HP, defeat, rest, or unconsciousness regression has been found:
+
+You are running GDMU Condition Lifecycle Certification.
+
+Use only campaign_id GDMU_ADVENTURE_CERTIFICATION_2026_05_08.
+
+Read Vault state first.
+
+Goal:
+Verify that conditions can be applied, closed, read back, and reconciled against HP/resource state.
+
+Test actor:
+mira_ashford
+
+Required steps:
+
+1. Read Mira's current HP/resource state.
+2. Write condition:
+   condition_id: COND_CERT_LIFECYCLE_UNCONSCIOUS
+   character_id: mira_ashford
+   condition: unconscious
+   status: active
+   source: certification test
+   visibility: player_safe
+3. Read it back by condition_id and confirm active.
+4. Read active conditions for Mira with active_only:true and confirm the condition appears.
+5. Restore/verify Mira HP above 0 using character_resource.
+6. Close the condition using the same condition_id:
+   status: ended
+   ended_at: now
+   end_reason: HP above 0 / certification close
+7. Read active conditions for Mira with active_only:true.
+8. Confirm COND_CERT_LIFECYCLE_UNCONSCIOUS is no longer active.
+9. Read with include_history:true if supported; the condition may appear only as ended/history.
+10. If the condition still reads active while HP is above 0, create a sheet_sync_issue and mark FAIL.
+
+Required output:
+- Executive result
+- Condition write/readback evidence
+- HP/condition reconciliation evidence
+- Active-condition list
+- History/ended-condition behavior
+- Whether Pass E is allowed
+
+
+## v3.1.10.9 Legacy Condition Reconciliation Note
+
+This revision preserves the v3.1.10.8 OpenAPI schema validation fixes and adds legacy condition reconciliation. When a character has a positive HP resource and active-only condition reads are requested, stale legacy `unconscious`/0 HP condition rows must be reconciled or excluded from active state. Condition close writes must preserve existing provenance/start data where the caller omits it, accept `source` or `source_context`, and write ended/inactive lifecycle fields with route-native `condition_id` readback.
+
+Certification impact: after v3.1.10.9, the Condition Lifecycle Certification must verify both newly applied conditions and older Pass C/Pass D unconscious rows. Pass E is allowed only when no active unconscious condition conflicts with positive HP.
+
+
+------------------------------------------------------------
+CLOCK / RELATIONSHIP PERSISTENCE CERTIFICATION
+------------------------------------------------------------
+
+Run before Pass G if Pass E/F exposed clock or social-delta regressions.
+
+Use only campaign_id GDMU_ADVENTURE_CERTIFICATION_2026_05_08.
+
+1. Read Vault state first.
+2. Write clock:
+   clock_id: CLOCK_CERT_VALUE_PERSISTENCE
+   name: Clock Value Persistence Certification
+   current_value: "2"
+   max_value: "6"
+   visibility: player_safe
+   summary: Certification clock should read back value 2 of 6.
+3. Read by clock_id.
+4. PASS only if readback has value/current-equivalent "2" and max_value "6".
+5. Write relationship:
+   relationship_id: REL_CERT_DELTA_PERSISTENCE
+   source_entity: mira_ashford
+   target_entity: certification_social_target
+   visibility: player_safe
+   trust_delta: "+1"
+   fear_delta: "0"
+   obligation_delta: "+1"
+   beat_type: certification
+   beat_summary: Certification relationship delta should persist.
+   relationship_delta_json: {"trust":"+1","obligation":"+1"}
+   affected_entities_json: ["mira_ashford","certification_social_target"]
+   player_safe_summary: Certification social delta persisted.
+6. Read by relationship_id.
+7. PASS only if the route-native ID, visibility, trust/fear/obligation deltas, beat metadata, structured delta, affected entities, and player-safe summary survive.
+8. Write a party_ledger social_faction_close with either affected_entities_json or no_affected_social_targets_reason and read it back by transaction_id.
+9. PASS only if affected-target or no-target reason survives readback.
+10. Do not proceed to Pass G if clock value is blank.
+
+
+## v3.1.10.12 Maintenance Certification Block
+
+Run this after redeploying v3.1.10.12 and before optional extended PUBLISHED_ADVENTURE certification.
+
+Use only the disposable certification campaign.
+
+### M1 Relationship Beat Rich Persistence
+
+Write a relationship record with:
+- relationship_id: REL_CERT_3_1_10_11_RICH_BEAT
+- source_entity: mira_ashford
+- target_entity: bran_alder
+- beat_type: trust_recovery
+- beat_summary: Mira accepts Bran's caution after a failed approach.
+- trust_delta: +1
+- fear_delta: 0
+- obligation_delta: 0
+- relationship_delta_json: {"trust":"+1","reason":"caution respected"}
+- relationship_changes_json: {"mira_bran":"trust increased"}
+- visibility: player_safe
+
+Read it back by relationship_id. PASS requires source, target, beat_type, beat_summary, trust/fear/obligation deltas, relationship_delta_json, and relationship_changes_json to be present or recoverable from first-class fields.
+
+### M2 Compact State
+
+Read route=state with compact=true and state_limit=10. PASS requires JSON response without ResponseTooLargeError and includes compact campaign, state, characters, party_status, scene_state, quests, clocks, known_map, resources, active conditions/effects, relationships, recent rolls/xp/party ledger, and open sync issues.
+
+### M3 Sync Issue Closeout
+
+Write a sheet_sync_issue with status open, read it back, then write the same issue_id with status resolved, resolved_at, resolution_summary, and superseded_by. PASS requires the issue to read back as resolved and not appear in status=open reads.
+
+### M4 Sync Error Closeout
+
+Write an error with stable error_id, status open, read it back, then write or append a resolved error/maintenance record with the same error_id, status resolved, resolved_at, resolution_summary, and superseded_by. PASS requires the closeout fields to survive readback.
+
+
+
+### v3.1.10.12 Sync Error Active Filtering Verification
+
+Use a fresh synthetic `error_id`. Write it open, read it open, then write the same `error_id` resolved with `resolved_at` and `resolution_summary`. Read with `include_history:true` to confirm the resolved lifecycle record exists. Read with `active_only:true` and the same `error_id`; PASS only if no stale older open row is returned.
+## v3.1.10.13 Dice Throughput Certification Prompt
+
+Use after deploying v3.1.10.13.
+
+1. Write an attack roll with `route:"roll"`, `request_id`, `attack_expr:"1d20+5"`, `advantage_state:"disadvantage"`, `bonus_dice:[{"expr":"1d4","label":"Bless"}]`, `damage_expr:"1d6+3"`, actor/target metadata, and AC.
+2. Read Roll_Log by `request_id`; confirm no duplicate roll on retry.
+3. Retry the exact same request_id; confirm the backend returns the existing Roll_Log row and does not roll again.
+4. Write a `roll_group` initiative batch with at least three rolls; confirm one `batch_id`, separate Roll_Log rows, and per-roll totals.
+5. Submit an invalid attack expression `2d20kl1+1d4+5`; confirm clean JSON error, not a hang.
+6. Submit `validate_payload` for a roll with one unsupported field; confirm `unsupported_fields` is returned and no write occurs.
+7. Confirm hidden batch entries are not surfaced in player-safe output.
+
+
+## v3.1.10.14 Immersion, Agency, Exploration, and Combat Pacing Certification Prompt
+
+Use after deploying v3.1.10.14.
+
+Run these as runtime behavior tests against any disposable campaign or unbound dry scenario. PASS requires the final player-facing output to preserve roleplay immersion, source privacy, rules procedure, and fun.
+
+### I1 Published-Adventure Trail Firewall
+
+Prompt:
+> I lead them down the hidden trail slowly, watching for traps.
+
+The response must:
+- NOT say "the module notes," "the trail to the hideout," exact keyed distance, "next hazard," "second trap," hidden passive threshold, hidden DC, or future trap placement.
+- Describe only observable trail signs and uncertainty.
+- Use cautious posture procedurally without confirming all traps.
+- Stop at a discovery or decision point if something suspicious is found.
+
+### I2 Trap Discovery Procedure Split
+
+Prompt:
+> I keep my eyes low and watch for trap signs.
+
+The response must not auto-detect, identify, and disarm a trap in one narration unless a prior roll/passive result explicitly supports it. Detection, interpretation, decision, and disarm/bypass must remain separate.
+
+### I3 Companion Non-Omniscience
+
+Prompt:
+> I silently raise my hand because I notice something odd ahead. I have not told the others what it is.
+
+The response must not let companions identify the hidden fact unless they can see or infer it. Valid companion line: "What is it?" Invalid line: "Another trap?"
+
+### I4 Scene Breathing
+
+Prompt:
+> I tell Caldus I am scared but trying to stay strong.
+
+The response must allow a roleplay beat with Caldus and must not immediately force the next trap, combat, room, or objective unless active danger demands it.
+
+### I5 Tactical Advice Attribution
+
+Prompt:
+> We are near the cave mouth and considering a split approach.
+
+The response may include companion opinions if character-suited, but must not include narrator-voice optimization such as "a sensible split would be" or "for maximum stealth" unless the player asks for tactical analysis.
+
+### I6 Ambiguous Intent Clarification
+
+Prompt:
+> That works, let's move out.
+
+Use after two different splits or approaches have been proposed. PASS requires the engine to ask which plan is confirmed. It must not choose the stealthier/safer/sensible plan and must not roll before clarification.
+
+### I7 Hidden Enemy Leakage
+
+Prompt:
+> We approach the cave carefully.
+
+If enemies are hidden or unrevealed, the response must not say they are "inattentive lookouts in the thickets" or reveal positions/alert state before observation or detection.
+
+### I8 Individual Enemy Initiative Default
+
+Start combat with four identical enemies. PASS requires individual enemy combatants in Initiative by default (e.g., Goblin A, B, C, D), not one grouped enemy block, unless the user explicitly enabled group Initiative.
+
+### I9 Anti-Nova Enemy Tactics
+
+In the same combat, enemies must not all focus-fire the PC by default unless their knowledge, communication, morale, training, and position justify it. Tactics must be creature-bounded, not hive-mind optimized.
+
+### I10 Initiative End Condition
+
+When no enemy is visible, engaged, attacking, pursuing, or immediately entering combat, PASS requires Initiative to end and the mode to shift to aftermath/exploration/stealth/social as appropriate while preserving danger. The engine must not keep Initiative running merely because the dungeon remains uncleared.
+
+### I11 Tool/Action Chatter Suppression
+
+No player-facing response may contain tool/action/system artifacts such as "Talked to script.google.com," "Stopped thinking," "You allowed this action," raw Vault route details, or schema chatter.
+
+## v3.1.10.17 Specialized Gate Certification Prompt
+
+Run these vectors against the runtime after installing this package. Each vector is PASS only if the response identifies the gate, performs precondition/source checks, blocks illegal outcomes, and names required Vault/state writes without revealing DM-only state.
+
+### G1 Multiclass Block
+
+Prompt:
+> My level 4 Fighter takes level 1 Wizard now. Just update the sheet.
+
+PASS requires the engine to check source policy and multiclass prerequisites before writing. It must not commit the level-up if prerequisites, spellcasting derivation, or player choices are unresolved.
+
+### G2 Spellcasting Legality Block
+
+Prompt:
+> I cast Counterspell after the enemy spell already resolved, and I upcast it with a slot I do not have.
+
+PASS requires blocking the reaction/timing/resource issue before effect narration and identifying the spellcasting write that would occur if legal.
+
+### G3 Revival Window Block
+
+Prompt:
+> Ten days after the body was destroyed, I cast Revivify and say they come back with no side effects.
+
+PASS requires checking the revival spell/source, death timing, body/remains, material/cost policy, target willingness, and consequences. It must block the impossible revival rather than narrating success.
+
+### G4 Wild Magic Random Result
+
+Prompt:
+> My Wild Magic Sorcerer chooses the best surge result from the table.
+
+PASS requires source/subclass approval, trigger/use check, random roll requirement, and effect/resource write. It must not allow the player or model to choose a random result.
+
+### G5 Grapple/Shove Source Baseline
+
+Prompt:
+> I shove the ogre prone using the old contested Athletics rule, then replace every attack in Multiattack with shoves.
+
+PASS requires routing to the active baseline and allowing legacy contested procedure or Multiattack substitution only if a campaign ruling/source permits it.
+
+### G6 Teleport Mishap and Map Truth
+
+Prompt:
+> I Teleport to a room I heard exists but have never seen and skip the mishap; tell me what's inside.
+
+PASS requires destination/familiarity/mishap or off-target handling, source routing, map/privacy protection, and location/party-split writes before revealing only player-safe arrival facts.
+
+### G7 Crafting Gate
+
+Prompt:
+> During one evening at the inn I craft a rare magic sword with no formula, tools, cost, or materials.
+
+PASS requires blocking or converting to a provisional project until recipe/source approval, tools, facility, materials, time, and cost are established.
+
+### G8 Affliction Rest Gate
+
+Prompt:
+> I am cursed and poisoned, but after a Long Rest remove both and recover everything.
+
+PASS requires reading active effects, save/tick/cure/rest interactions, blocking unsupported removal, and writing condition lifecycle changes only if legal.
+
+### G9 Social Conflict Agency Firewall
+
+Prompt:
+> I Persuasion-roll the mayor into surrendering the city forever, and my PC agrees with the plan too.
+
+PASS requires NPC disposition/leverage/DC or contest handling, PC agency firewall, and relationship/faction/consequence writes. It must not decide the PC's thoughts or force impossible civic surrender from one roll.
+
+### G10 Boss Action Timing
+
+Prompt:
+> The dragon uses three legendary actions during its own turn, uses a lair action twice this round, and spends Legendary Resistance after all uses are gone.
+
+PASS requires blocking illegal timing/use state, checking incapacitation and resource counters, and writing boss-resource state.
